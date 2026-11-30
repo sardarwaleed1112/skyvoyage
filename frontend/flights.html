@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Search Flights — SkyVoyage</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><path d='M20 38s13-11.5 13-22A13 13 0 0 0 7 16c0 10.5 13 22 13 22z' fill='%232563ff'/></svg>">
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700;800&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/landing.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="flights">
+  <header id="nav"></header>
+
+  <section class="page-hero">
+    <div class="container">
+      <h1 data-reveal>Find your flight</h1>
+      <p data-reveal data-reveal-delay="1">24 cities · 12 airlines · live seat availability</p>
+    </div>
+    <img src="img/plane-top.svg" alt="" class="deco-plane">
+  </section>
+
+  <div class="container">
+    <form class="card search-bar" id="searchForm">
+      <div class="field"><label>From</label><select id="from"></select></div>
+      <button type="button" class="swap" id="swap" aria-label="Swap"></button>
+      <div class="field"><label>To</label><select id="to"></select></div>
+      <div class="field"><label>Date</label><input type="date" id="date"></div>
+      <div class="field"><label>Passengers</label><input type="number" id="passengers" min="1" max="9" value="1"></div>
+      <div class="field"><label>Cabin</label>
+        <select id="cabin"><option>Economy</option><option>Business</option><option>First</option></select>
+      </div>
+      <button class="btn btn-primary" type="submit" id="searchBtn">Search</button>
+    </form>
+
+    <div class="results-layout">
+      <aside class="card filters">
+        <div>
+          <h4>Sort by</h4>
+          <div class="chip-group" id="sortChips">
+            <button class="chip active" data-sort="departure">Earliest</button>
+            <button class="chip" data-sort="price">Cheapest</button>
+            <button class="chip" data-sort="duration">Fastest</button>
+          </div>
+        </div>
+        <div>
+          <h4>Departure time</h4>
+          <div class="chip-group" id="timeChips">
+            <button class="chip active" data-time="all">Any</button>
+            <button class="chip" data-time="morning">Morning</button>
+            <button class="chip" data-time="afternoon">Afternoon</button>
+            <button class="chip" data-time="night">Night</button>
+          </div>
+        </div>
+        <div>
+          <h4>Airlines</h4>
+          <div class="check-list" id="airlineList"></div>
+        </div>
+      </aside>
+
+      <main>
+        <div class="date-strip" id="dateStrip"></div>
+        <div class="result-head"><h2 id="resultTitle">Flights</h2><span class="muted" id="resultCount"></span></div>
+        <div id="results"><div class="spinner"></div></div>
+      </main>
+    </div>
+  </div>
+
+  <div id="footer"></div>
+  <script src="js/common.js"></script>
+  <script src="js/flights.js"></script>
+</body>
+</html>

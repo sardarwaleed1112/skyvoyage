@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hotels — SkyVoyage</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><path d='M20 38s13-11.5 13-22A13 13 0 0 0 7 16c0 10.5 13 22 13 22z' fill='%232563ff'/></svg>">
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700;800&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="hotels">
+  <header id="nav"></header>
+
+  <section class="page-hero">
+    <div class="container">
+      <h1 data-reveal>Stay somewhere special</h1>
+      <p data-reveal data-reveal-delay="1">Hotels in every city we fly to — rooms checked live against the database.</p>
+    </div>
+    <img src="img/plane-top.svg" alt="" class="deco-plane">
+  </section>
+
+  <div class="container">
+    <form class="card search-bar" id="hotelForm" style="grid-template-columns: 1.6fr 1fr 1fr .7fr auto">
+      <div class="field"><label>City</label><select id="city"></select></div>
+      <div class="field"><label>Check-in</label><input type="date" id="checkIn" required></div>
+      <div class="field"><label>Check-out</label><input type="date" id="checkOut" required></div>
+      <div class="field"><label>Guests</label><input type="number" id="guests" min="1" max="8" value="2"></div>
+      <button class="btn btn-primary" type="submit">Search</button>
+    </form>
+    <div class="result-head" style="margin-top:30px"><h2 id="hotelTitle">All hotels</h2><span class="muted" id="hotelCount"></span></div>
+    <div class="hotel-grid" id="hotelGrid" style="margin-top:0"><div class="spinner"></div></div>
+  </div>
+
+  <div id="footer"></div>
+  <script src="js/common.js"></script>
+  <script src="js/hotels.js"></script>
+</body>
+</html>

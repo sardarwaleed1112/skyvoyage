@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Choose your seat — SkyVoyage</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><path d='M20 38s13-11.5 13-22A13 13 0 0 0 7 16c0 10.5 13 22 13 22z' fill='%232563ff'/></svg>">
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700;800&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="flights">
+  <header id="nav"></header>
+
+  <section class="page-hero" style="padding-bottom:110px">
+    <div class="container">
+      <a href="javascript:history.back()" class="muted">← Back to results</a>
+      <h1 id="pageTitle">Choose your seat</h1>
+      <p id="pageSub"></p>
+    </div>
+    <img src="img/plane-top.svg" alt="" class="deco-plane">
+  </section>
+
+  <div class="container" style="margin-top:-80px; position:relative; z-index:2">
+    <div id="loading" class="card" style="padding:40px"><div class="spinner"></div></div>
+
+    <div class="booking-layout hidden" id="layout" style="margin-top:0">
+      <main>
+        <!-- flight overview -->
+        <section class="card flight-summary" id="summary"></section>
+
+        <!-- airline + aircraft -->
+        <section class="card aircraft-card" id="aircraft"></section>
+
+        <!-- seat map -->
+        <section class="card seat-section">
+          <div class="seat-head">
+            <div>
+              <h2 style="color:var(--navy)">Seat map</h2>
+              <p class="muted" id="seatHint">Click a blue seat to select it.</p>
+            </div>
+            <div class="legend">
+              <span><i style="background:var(--seat-available)"></i>Available</span>
+              <span><i style="background:var(--seat-booked)"></i>Booked</span>
+              <span><i style="background:var(--seat-selected)"></i>Your pick</span>
+              <span><i style="background:#fff;outline:2px dashed var(--orange)"></i>Extra legroom</span>
+            </div>
+          </div>
+          <div class="cabin-tabs" id="cabinTabs"></div>
+          <div class="plane-body-wrap">
+            <div class="plane-body">
+              <div class="wing left"></div><div class="wing right"></div>
+              <div class="fuselage" id="seatMap"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- checkout -->
+      <aside class="card checkout" id="checkout">
+        <h3>Your booking</h3>
+        <div class="picked" id="picked"><p class="muted">No seats selected yet.</p></div>
+        <form id="bookForm" class="hidden" style="display:grid;gap:16px">
+          <div id="paxForms" style="display:grid;gap:12px"></div>
+          <div class="pax-card">
+            <h4>Contact</h4>
+            <div class="field"><label>Email</label><input type="email" id="cEmail" required></div>
+            <div class="field"><label>Phone</label><input type="tel" id="cPhone"></div>
+          </div>
+          <div class="pax-card">
+            <h4>Payment <span class="badge badge-gray">Demo only</span></h4>
+            <div class="pay-methods">
+              <label><input type="radio" name="pay" value="Credit Card" checked><span>Credit card</span></label>
+              <label><input type="radio" name="pay" value="Debit Card"><span>Debit card</span></label>
+              <label><input type="radio" name="pay" value="PayPal"><span>PayPal</span></label>
+              <label><input type="radio" name="pay" value="Bank Transfer"><span>Bank transfer</span></label>
+            </div>
+            <div class="field" id="cardField"><label>Card number</label><input id="cardNo" inputmode="numeric" placeholder="4242 4242 4242 4242"></div>
+            <p class="note">This is a university project. No real payment is taken — only the last 4 digits are stored.</p>
+          </div>
+          <div class="total-row"><span class="muted">Total</span><strong id="total">$0</strong></div>
+          <button class="btn btn-primary btn-block" id="payBtn" type="submit">Confirm &amp; pay</button>
+        </form>
+        <a class="btn btn-primary btn-block hidden" id="loginBtn">Log in to book</a>
+      </aside>
+    </div>
+  </div>
+
+  <div class="seat-tip" id="tip"></div>
+  <div id="footer"></div>
+  <script src="js/common.js"></script>
+  <script src="js/booking.js"></script>
+</body>
+</html>

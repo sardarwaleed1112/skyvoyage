@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-90 0 580 640">
+  <defs>
+    <linearGradient id="body" x1="0" x2="1">
+      <stop offset="0" stop-color="#c9ccd8"/>
+      <stop offset=".22" stop-color="#ffffff"/>
+      <stop offset=".55" stop-color="#f4f5f9"/>
+      <stop offset="1" stop-color="#b9bdcc"/>
+    </linearGradient>
+    <linearGradient id="wingL" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4b4f5e"/>
+      <stop offset=".6" stop-color="#2a2d38"/>
+      <stop offset="1" stop-color="#1b1d25"/>
+    </linearGradient>
+    <linearGradient id="wingR" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4b4f5e"/>
+      <stop offset=".6" stop-color="#2a2d38"/>
+      <stop offset="1" stop-color="#1b1d25"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff8a3d"/>
+      <stop offset="1" stop-color="#f05a0a"/>
+    </linearGradient>
+    <linearGradient id="engine" x1="0" x2="1">
+      <stop offset="0" stop-color="#9da1b0"/>
+      <stop offset=".45" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#8d91a1"/>
+    </linearGradient>
+    <radialGradient id="intake" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#1c1e27"/>
+      <stop offset=".65" stop-color="#3b3e4b"/>
+      <stop offset="1" stop-color="#ff7a26"/>
+    </radialGradient>
+  </defs>
+
+  <!-- horizontal stabilisers -->
+  <path d="M182 500 L96 580 Q88 592 100 598 L182 576 Z" fill="url(#orange)"/>
+  <path d="M218 500 L304 580 Q312 592 300 598 L218 576 Z" fill="url(#orange)"/>
+  <path d="M182 500 L96 580" stroke="#fff" stroke-opacity=".7" stroke-width="2"/>
+  <path d="M218 500 L304 580" stroke="#fff" stroke-opacity=".7" stroke-width="2"/>
+
+  <!-- wings -->
+  <path d="M178 226 L-46 398 Q-60 412 -50 422 L-24 422 L178 322 Z" fill="url(#wingL)"/>
+  <path d="M222 226 L446 398 Q460 412 450 422 L424 422 L222 322 Z" fill="url(#wingR)"/>
+  <path d="M178 226 L-46 398" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+  <path d="M222 226 L446 398" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+  <!-- winglets -->
+  <path d="M-46 396 L-70 388 L-66 430 L-50 422 Z" fill="url(#orange)"/>
+  <path d="M446 396 L470 388 L466 430 L450 422 Z" fill="url(#orange)"/>
+
+  <!-- engines (4) -->
+  <g>
+    <rect x="98" y="262" width="28" height="58" rx="13" fill="url(#engine)"/>
+    <ellipse cx="112" cy="266" rx="14" ry="6.5" fill="url(#intake)"/>
+    <rect x="22" y="318" width="26" height="54" rx="12" fill="url(#engine)"/>
+    <ellipse cx="35" cy="322" rx="13" ry="6" fill="url(#intake)"/>
+    <rect x="274" y="262" width="28" height="58" rx="13" fill="url(#engine)"/>
+    <ellipse cx="288" cy="266" rx="14" ry="6.5" fill="url(#intake)"/>
+    <rect x="352" y="318" width="26" height="54" rx="12" fill="url(#engine)"/>
+    <ellipse cx="365" cy="322" rx="13" ry="6" fill="url(#intake)"/>
+  </g>
+
+  <!-- fuselage -->
+  <path d="M200 16 C219 16 226 60 226 122 L226 520 C226 560 213 600 200 624 C187 600 174 560 174 520 L174 122 C174 60 181 16 200 16 Z"
+        fill="url(#body)" stroke="#ff7a26" stroke-width="1.6"/>
+  <!-- cockpit windows -->
+  <path d="M190 54 Q200 47 210 54 L209 59 Q200 55 191 59 Z" fill="#2a3150"/>
+  <!-- vertical fin seen from above -->
+  <path d="M197 496 L203 496 L204 628 L196 628 Z" fill="url(#orange)"/>
+  <line x1="200" y1="90" x2="200" y2="490" stroke="#e3e5ee" stroke-width="1"/>
+</svg>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log in — SkyVoyage</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><path d='M20 38s13-11.5 13-22A13 13 0 0 0 7 16c0 10.5 13 22 13 22z' fill='%232563ff'/></svg>">
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700;800&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <div class="auth-page">
+    <section class="auth-art">
+      <div class="trail-dots"></div>
+      <a href="index.html" class="logo" id="artLogo"></a>
+      <div>
+        <h2>Your next window seat is waiting.</h2>
+        <p>Manage bookings, save destinations and collect a loyalty point for every dollar you fly.</p>
+      </div>
+      <img src="img/plane-top.svg" alt="">
+    </section>
+
+    <section class="auth-panel">
+      <div class="auth-box">
+        <h1 id="authTitle">Welcome back</h1>
+        <p class="muted" id="authSub">Log in to continue your journey.</p>
+        <div class="auth-switch">
+          <button type="button" class="active" data-tab="login">Log in</button>
+          <button type="button" data-tab="register">Create account</button>
+        </div>
+
+        <form class="auth-form" id="loginForm">
+          <div class="field"><label>Email</label><input type="email" name="email" required autocomplete="email"></div>
+          <div class="field"><label>Password</label><input type="password" name="password" required autocomplete="current-password"></div>
+          <button class="btn btn-primary btn-block" type="submit">Log in</button>
+        </form>
+
+        <form class="auth-form hidden" id="registerForm">
+          <div class="form-grid">
+            <div class="field"><label>First name</label><input name="first_name" required autocomplete="given-name"></div>
+            <div class="field"><label>Last name</label><input name="last_name" required autocomplete="family-name"></div>
+          </div>
+          <div class="field"><label>Email</label><input type="email" name="email" required autocomplete="email"></div>
+          <div class="field"><label>Phone (optional)</label><input type="tel" name="phone" autocomplete="tel"></div>
+          <div class="field"><label>Password (min. 6 characters)</label><input type="password" name="password" minlength="6" required autocomplete="new-password"></div>
+          <button class="btn btn-primary btn-block" type="submit">Create account</button>
+        </form>
+
+        <div class="demo-box">
+          <b>Demo account</b> for your presentation: demo@skyvoyage.com / password123
+          <br><button type="button" id="fillDemo">Fill it in for me</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script>
+    const next = new URLSearchParams(location.search).get('next') || 'dashboard.html';
+    // only allow redirects to our own pages
+    const safeNext = /^[a-z]+\.html/.test(next) ? next : 'dashboard.html';
+    $('#artLogo').innerHTML = LOGO_SVG + '<span>SKYVOYAGE</span>';
+
+    function showTab(tab) {
+      $$('.auth-switch button').forEach((b) => b.classList.toggle('active', b.dataset.tab === tab));
+      $('#loginForm').classList.toggle('hidden', tab !== 'login');
+      $('#registerForm').classList.toggle('hidden', tab !== 'register');
+      $('#authTitle').textContent = tab === 'login' ? 'Welcome back' : 'Create your account';
+      $('#authSub').textContent = tab === 'login' ? 'Log in to continue your journey.' : 'It takes less than a minute.';
+    }
+    $$('.auth-switch button').forEach((b) => b.onclick = () => showTab(b.dataset.tab));
+    if (location.hash === '#register') showTab('register');
+    if (Auth.token) location.href = safeNext;
+
+    async function submit(form, path) {
+      const btn = form.querySelector('button[type=submit]');
+      btn.disabled = true;
+      try {
+        const body = Object.fromEntries(new FormData(form));
+        const { token, user } = await api(path, { method: 'POST', body });
+        Auth.save(token, user);
+        location.href = safeNext;
+      } catch (e) { toast(e.message, 'error'); }
+      finally { btn.disabled = false; }
+    }
+    $('#loginForm').onsubmit = (e) => { e.preventDefault(); submit(e.target, '/auth/login'); };
+    $('#registerForm').onsubmit = (e) => { e.preventDefault(); submit(e.target, '/auth/register'); };
+    $('#fillDemo').onclick = () => {
+      showTab('login');
+      $('#loginForm [name=email]').value = 'demo@skyvoyage.com';
+      $('#loginForm [name=password]').value = 'password123';
+    };
+  </script>
+</body>
+</html>

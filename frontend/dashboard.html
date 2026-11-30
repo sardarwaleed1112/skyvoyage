@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Dashboard — SkyVoyage</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><path d='M20 38s13-11.5 13-22A13 13 0 0 0 7 16c0 10.5 13 22 13 22z' fill='%232563ff'/></svg>">
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700;800&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body class="dash">
+  <div class="dash-shell">
+    <aside class="sidebar" id="sidebar">
+      <a href="index.html" class="logo" id="sideLogo"></a>
+      <div class="side-group">Basic</div>
+      <nav id="sideNav"></nav>
+      <div class="side-bottom">
+        <div class="points-mini"><small>Loyalty points</small><strong id="sidePoints">0</strong><small id="sideTier">Blue member</small></div>
+        <button class="side-link" id="logoutBtn" style="width:100%"></button>
+      </div>
+    </aside>
+    <div class="side-backdrop" id="sideBackdrop"></div>
+
+    <main class="dash-main">
+      <div class="topbar">
+        <button class="round-btn menu-btn" id="menuBtn" aria-label="Menu"></button>
+        <label class="top-search"><span id="searchIc"></span><input id="topSearch" placeholder="Search a city, e.g. Bangkok"></label>
+        <div class="top-actions">
+          <a href="flights.html" class="btn btn-blue btn-sm">+ New booking</a>
+          <a href="#profile" class="me"><div class="avatar" id="meAvatar"></div><div><b id="meName"></b><small id="meEmail"></small></div></a>
+        </div>
+      </div>
+      <div id="view"><div class="spinner"></div></div>
+    </main>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkyVoyage — Fly in style, arrive in comfort</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><path d='M20 38s13-11.5 13-22A13 13 0 0 0 7 16c0 10.5 13 22 13 22z' fill='%232563ff'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700;800&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/landing.css">
+</head>
+<body data-page="home">
+  <header id="nav"></header>
+
+  <!-- ================= HERO (sticky, scroll-driven) ================= -->
+  <section class="hero-scroll" id="heroScroll">
+    <div class="hero-stage" id="heroStage">
+      <div class="hero-bg">
+        <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="blob b4"></span>
+      </div>
+
+      <!-- the navy "contrail" under the tail; grows to fill the screen on scroll -->
+      <svg class="trail" id="trail" preserveAspectRatio="none"><path id="trailPath" fill="#141b7a"/></svg>
+
+      <h1 class="hero-title solid hero-fade" id="titleSolid">FLY IN STYLE<br>ARRIVE IN COMFORT</h1>
+
+      <div class="plane-wrap" id="planeWrap">
+        <img src="img/plane-top.svg" alt="Airplane seen from above" class="plane" id="plane">
+      </div>
+
+      <h1 class="hero-title outline hero-fade" aria-hidden="true">FLY IN STYLE<br>ARRIVE IN COMFORT</h1>
+
+      <div class="hero-left hero-fade">
+        <p>Discover exclusive deals on premium and first-class flights. Pick your exact seat on a live cabin map and fly the way you like.</p>
+        <a href="#search" class="btn btn-primary btn-lg" id="startBtn">Start Your Journey</a>
+      </div>
+
+      <div class="hero-stats glass hero-fade">
+        <div>
+          <strong id="paxCount">3.2M+</strong>
+          <span>Active passengers worldwide</span>
+          <div class="stats-row">
+            <div class="avatars"><span style="background:#ff8a3d">SA</span><span style="background:#2563ff">JC</span><span style="background:#10b981">ML</span></div>
+            <span class="stars">★ <b>5</b> Stars</span>
+          </div>
+        </div>
+        <a href="flights.html" class="icon-btn" aria-label="Browse flights"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+
+      <form class="hero-search glass hero-fade" id="search" autocomplete="off">
+        <div class="search-tabs">
+          <button type="button" class="tab active" data-mode="flights"><span class="ic-plane"></span>Flights</button>
+          <button type="button" class="tab" data-mode="hotels"><span class="ic-hotel"></span>Hotels</button>
+          <button type="submit" class="tab tab-go" aria-label="Search"><span class="ic-search"></span></button>
+        </div>
+        <div class="trip-types" id="tripTypes">
+          <label><input type="radio" name="trip" value="oneway" checked><span>One Way</span></label>
+          <label><input type="radio" name="trip" value="round"><span>Round Trip</span></label>
+        </div>
+        <div class="search-grid" id="flightFields">
+          <div class="sf"><small>From</small><select id="sFrom" required></select></div>
+          <button type="button" class="swap" id="swapBtn" aria-label="Swap airports"></button>
+          <div class="sf"><small>To</small><select id="sTo" required></select></div>
+          <div class="sf"><small>Depart</small><input type="date" id="sDate" required></div>
+          <div class="sf"><small>Travelers</small><input type="number" id="sPax" min="1" max="9" value="1"></div>
+          <div class="sf" id="returnField"><small>Return</small><input type="date" id="sReturn" disabled></div>
+        </div>
+      </form>
+
+      <div class="hero-badge hero-fade" aria-hidden="true">
+        <svg viewBox="0 0 120 120">
+          <defs><path id="circle" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs>
+          <circle cx="60" cy="60" r="58" fill="#ff6b1a"/>
+          <circle cx="60" cy="60" r="30" fill="none" stroke="#fff" stroke-width="10" opacity=".95"/>
+          <text font-size="13" font-weight="700" fill="#fff" letter-spacing="3.2"><textPath href="#circle">FEEL BETTER • EXPERIENCE • FLY •</textPath></text>
+        </svg>
+      </div>
+
+      <!-- appears once the navy fills the screen -->
+      <div class="hero-after" id="heroAfter">
+        <span class="section-tag on-dark">Why we built SkyVoyage</span>
+        <h2>Every seat. Every city.<br><em>One booking away.</em></h2>
+        <div class="counters">
+          <div><strong data-count="24" id="cAirports">0</strong><span>Cities</span></div>
+          <div><strong data-count="12" id="cAirlines">0</strong><span>Airlines</span></div>
+          <div><strong data-count="1300" id="cFlights">0</strong><span>Flights</span></div>
+          <div><strong data-count="6500" id="cSeats">0</strong><span>Seats to pick</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= DESTINATIONS (full-width slider) ================= -->
+  <section class="dark-band" id="destinations">
+    <div class="container dest-head">
+      <div>
+        <span class="section-tag on-dark" data-reveal>Popular destinations</span>
+        <h2 class="section-title light" data-reveal data-reveal-delay="1">Where the world is flying</h2>
+        <p class="lead light" data-reveal data-reveal-delay="2">Drag, swipe or use the arrows. Tap a city to see its flights.</p>
+      </div>
+      <div class="slider-controls" data-reveal>
+        <button class="slider-btn" id="destPrev" aria-label="Previous destinations">‹</button>
+        <button class="slider-btn" id="destNext" aria-label="Next destinations">›</button>
+      </div>
+    </div>
+    <div class="dest-track" id="destTrack"></div>
+    <div class="container"><div class="dest-progress"><i id="destBar"></i></div></div>
+  </section>
+
+  <!-- ================= FEATURES (tilt cards) ================= -->
+  <section class="section" id="features">
+    <div class="container">
+      <div class="center">
+        <span class="section-tag" data-reveal>Why SkyVoyage</span>
+        <h2 class="section-title" data-reveal data-reveal-delay="1">Booking that feels first class</h2>
+      </div>
+      <div class="feature-grid">
+        <article class="feature" data-tilt data-reveal>
+          <div class="f-icon" style="--c:#2563ff">💺</div>
+          <h3>Live seat maps</h3>
+          <p>See the whole cabin. Blue seats are free, red ones are taken — pick a window, aisle or extra legroom row.</p>
+        </article>
+        <article class="feature" data-tilt data-reveal data-reveal-delay="1">
+          <div class="f-icon" style="--c:#ff6b1a">✈️</div>
+          <h3>12 world airlines</h3>
+          <p>Emirates, Qatar, PIA, Turkish, Singapore and more, with full aircraft details for every flight.</p>
+        </article>
+        <article class="feature" data-tilt data-reveal data-reveal-delay="2">
+          <div class="f-icon" style="--c:#10b981">🏨</div>
+          <h3>Hotels included</h3>
+          <p>Add a stay at your destination. Room availability is checked by the database for your exact dates.</p>
+        </article>
+        <article class="feature" data-tilt data-reveal data-reveal-delay="3">
+          <div class="f-icon" style="--c:#a855f7">🎁</div>
+          <h3>Earn on every trip</h3>
+          <p>Every dollar becomes a loyalty point. Climb from Blue to Gold and Platinum in your dashboard.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= HOW IT WORKS (3D boarding pass) ================= -->
+  <section class="section how">
+    <div class="container how-grid">
+      <div>
+        <span class="section-tag" data-reveal>How it works</span>
+        <h2 class="section-title" data-reveal data-reveal-delay="1">From search to boarding pass in four steps</h2>
+        <ol class="steps">
+          <li data-reveal><b>1</b><div><h4>Search</h4><p>Choose where, when and how many travellers.</p></div></li>
+          <li data-reveal data-reveal-delay="1"><b>2</b><div><h4>Compare</h4><p>Airlines, aircraft, times and live prices side by side.</p></div></li>
+          <li data-reveal data-reveal-delay="2"><b>3</b><div><h4>Pick your seat</h4><p>Click any blue seat on the plane — it turns green.</p></div></li>
+          <li data-reveal data-reveal-delay="3"><b>4</b><div><h4>Pay &amp; fly</h4><p>Get your e-ticket instantly in your dashboard.</p></div></li>
+        </ol>
+      </div>
+      <div class="pass-scene" data-reveal>
+        <div class="pass" id="pass">
+          <div class="pass-face front">
+            <div class="pass-top"><span>SKYVOYAGE</span><span>BOARDING PASS</span></div>
+            <div class="pass-route"><div><strong>KHI</strong><small>Karachi</small></div><div class="pass-plane">✈</div><div><strong>IST</strong><small>Istanbul</small></div></div>
+            <div class="pass-info">
+              <div><small>Passenger</small><b>Alex Morgan</b></div>
+              <div><small>Flight</small><b>TK709</b></div>
+              <div><small>Seat</small><b>4A</b></div>
+              <div><small>Gate</small><b>C27</b></div>
+            </div>
+            <div class="barcode"></div>
+            <p class="pass-hint">Hover to flip ↻</p>
+          </div>
+          <div class="pass-face back">
+            <p class="pass-back-title">Your seat, your choice</p>
+            <div class="mini-cabin" id="miniCabin"></div>
+            <div class="legend-mini"><span><i class="s-av"></i>Available</span><span><i class="s-bk"></i>Booked</span><span><i class="s-sel"></i>Yours</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= AIRLINE MARQUEE ================= -->
+  <section class="marquee" aria-label="Partner airlines"><div class="marquee-track" id="marquee"></div></section>
+
+  <!-- ================= DEALS ================= -->
+  <section class="section" id="deals">
+    <div class="container">
+      <div class="row-head">
+        <div><span class="section-tag" data-reveal>Hot deals</span><h2 class="section-title" data-reveal data-reveal-delay="1">Best value flights right now</h2></div>
+        <a href="flights.html" class="btn btn-ghost" data-reveal>All flights →</a>
+      </div>
+      <div class="deal-grid" id="dealGrid"><div class="spinner"></div></div>
+    </div>
+  </section>
+
+  <!-- ================= HOTELS ================= -->
+  <section class="section" id="hotels">
+    <div class="container">
+      <div class="row-head">
+        <div><span class="section-tag" data-reveal>Stay somewhere special</span><h2 class="section-title" data-reveal data-reveal-delay="1">Top rated hotels</h2></div>
+        <a href="hotels.html" class="btn btn-ghost" data-reveal>All hotels →</a>
+      </div>
+      <div class="hotel-strip" id="hotelStrip"><div class="spinner"></div></div>
+    </div>
+  </section>
+
+  <!-- ================= CTA ================= -->
+  <section class="container">
+    <div class="cta" data-reveal>
+      <div>
+        <h2>Ready for takeoff?</h2>
+        <p>Create a free account to save destinations, manage bookings and collect points.</p>
+      </div>
+      <div class="cta-actions">
+        <a href="login.html#register" class="btn btn-orange">Create account</a>
+        <a href="flights.html" class="btn btn-ghost">Browse flights</a>
+      </div>
+      <img src="img/plane-top.svg" alt="" class="cta-plane">
+    </div>
+  </section>
+
+  <div id="footer"></div>
+
+  <script src="js/common.js"></script>
+  <script src="js/landing.js"></script>
+</body>
+</html>
